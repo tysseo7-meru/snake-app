@@ -977,7 +977,12 @@ function renderGlobalScores() {
     const el = document.getElementById('hsList'); if (!el) return;
     const t = document.getElementById('hsTitle'); if (t) t.textContent = T('hsAll');
     const byName = new Map(); // one row per name: keep the highest score (older per-app rows may still exist)
-    rows.forEach(r => { const e = byName.get(r.name); if (!e || r.score > e.score) byName.set(r.name, r); });
+    rows.forEach(r => {
+      const e = byName.get(r.name);
+      if (!e) { byName.set(r.name, r); return; }
+      if (r.score > e.score) { r.country = r.country || e.country; byName.set(r.name, r); }
+      else if (!e.country && r.country) e.country = r.country; // the country may sit on a lower per-app row (e.g. the unified one) — carry it onto the displayed row
+    });
     const merged = [...byName.values()].sort((a, b) => b.score - a.score);
     el.innerHTML = merged.slice(0, 100).map((r, i) => `<div class="${(r.id === myId || r.id === scoreDocId()) ? 'me' : ''}">${i + 1}. ${esc(r.name)}${countryTag(r.country)}　${Math.floor(r.score)}</div>`).join('');
   }).catch(() => {});
@@ -1024,7 +1029,7 @@ document.querySelectorAll('.langbtn').forEach(b => b.addEventListener('click', (
 applyLang();
 startSync();
 setTimeout(() => { try { submitScore(); } catch (e) {} }, 2500); // retry a best score that failed to send last time
-document.getElementById('verTag').textContent = 'Snake Park v48';
+document.getElementById('verTag').textContent = 'Snake Park v49';
 
 // ---------------- diagnostics + game-over watchdog ----------------
 function showErr(msg) {
