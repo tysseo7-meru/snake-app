@@ -61,19 +61,21 @@ gtag('config', 'G-XW6DKEGMTS');
   <div id="msgTitle"></div>
   <div id="msgBody"></div>
   <a class="btn btn-main" id="dlMain" href="https://minepi.com/pi-browser" target="_blank" rel="noopener"></a>
+  <a class="btn btn-sub" id="dlStore" href="https://apps.apple.com/us/app/pi-browser/id1560911608" target="_blank" rel="noopener"></a>
   <a class="btn btn-sub" id="dlPlay" href="https://play.google.com/store/apps/details?id=pi.browser" target="_blank" rel="noopener"></a>
   <div id="msgNote"></div>
   <div id="langRow">
     <button class="langbtn" id="langEn" type="button">English</button>
     <button class="langbtn" id="langJa" type="button">日本語</button>
   </div>
-  <div id="ver">Snake Park Web v72</div>
+  <div id="ver">Snake Park Web v73</div>
 <script>
 var STR = {
   en: {
     title: 'Snake Park is now playable in Pi Browser only',
     body: 'Please open Snake Park in Pi Browser. If you do not have Pi Browser yet, download it from the official page below, sign in with your Pi account, and search for Snake Park.',
     dlMain: 'Download Pi Browser (official page)',
+    dlStore: 'Get it on the App Store (iPhone)',
     dlPlay: 'Get it on Google Play (Android)',
     note: 'Your records on the high-score board are kept as they are.'
   },
@@ -81,6 +83,7 @@ var STR = {
     title: 'スネークパークはPiブラウザ専用になりました',
     body: 'お手数ですが、スネークパークはPiブラウザで開いてください。まだPiブラウザが入っていない場合は、下の公式ページからダウンロードして、Piアカウントでサインインし、スネークパークを検索してください。',
     dlMain: 'Piブラウザをダウンロード（公式ページ）',
+    dlStore: 'App Storeで入れる（iPhone）',
     dlPlay: 'Google Playで入れる（Android）',
     note: 'これまでのハイスコア表の記録は、そのまま残っています。'
   }
@@ -93,6 +96,7 @@ function applyLang() {
   document.getElementById('msgTitle').textContent = s.title;
   document.getElementById('msgBody').textContent = s.body;
   document.getElementById('dlMain').textContent = s.dlMain;
+  document.getElementById('dlStore').textContent = s.dlStore;
   document.getElementById('dlPlay').textContent = s.dlPlay;
   document.getElementById('msgNote').textContent = s.note;
   document.getElementById('langEn').classList.toggle('sel', lang === 'en');
